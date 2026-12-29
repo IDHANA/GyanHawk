@@ -1,0 +1,40 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Uploaded PDFs, vector stores, session data
+data/
+uploads/
+chroma_db/
+*.sqlite3
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evaluation outputs generated locally (keep eval/questions.json and eval/evaluate.py)
+# Uncomment if you don't want to commit generated reports:
+# eval/results.json
+# eval/results.md
+# eval/llm_review.csv
+
+# Logs
+*.log

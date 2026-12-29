@@ -1,0 +1,27 @@
+# Telugu-English Study Assistant — Tested Working Versions
+# Core packages (verified locally on Windows Python 3.14)
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+streamlit==1.69.0
+pymupdf==2.3
+sentence-transformers==6.3.0
+chromadb==1.5.9
+rank-bm25==0.2.2
+python-dotenv==1.2.4
+requests==2.34.2
+
+# LLM provider SDKs
+google-genai==3.12.0
+openai==3.76.1
+
+# Testing
+pytest==9.2.0
+httpx==0.29.0
+
+# Pinned transitive versions verified to pass Windows Smart App Control / WDAC
+# (newer wheels released late Dec 2026 were blocked by Application Control)
+grpcio==1.76.0
+rpds-py==2026.9.1
+regex==2026.1.15
+scikit-learn==1.8.0

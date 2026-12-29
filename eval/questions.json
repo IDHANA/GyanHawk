@@ -1,0 +1,340 @@
+[
+  {
+    "id": "Q01",
+    "category": "english",
+    "question": "What information does a Process Control Block (PCB) store?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 1}],
+    "reference_answer": "PID, program counter, CPU registers, memory allocation tables, scheduling priority, and open file descriptors."
+  },
+  {
+    "id": "Q02",
+    "category": "english",
+    "question": "Why is context switching between threads faster than between processes?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 1}],
+    "reference_answer": "Threads within the same process share code, data, heap, and open files, so less state needs to be switched."
+  },
+  {
+    "id": "Q03",
+    "category": "english",
+    "question": "What is the convoy effect in FCFS scheduling?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 2}],
+    "reference_answer": "When a long CPU-bound process arrives before short processes, average waiting time becomes very high."
+  },
+  {
+    "id": "Q04",
+    "category": "english",
+    "question": "How does aging prevent starvation in priority scheduling?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 2}],
+    "reference_answer": "Aging gradually increases the priority of processes waiting in the queue for a long time."
+  },
+  {
+    "id": "Q05",
+    "category": "english",
+    "question": "List the four Coffman conditions necessary for deadlock.",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 3}],
+    "reference_answer": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait."
+  },
+  {
+    "id": "Q06",
+    "category": "english",
+    "question": "What is Dijkstra's Banker's Algorithm used for?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 3}],
+    "reference_answer": "Deadlock avoidance by checking if granting a request leaves the system in a safe state."
+  },
+  {
+    "id": "Q07",
+    "category": "english",
+    "question": "What is the Translation Lookaside Buffer (TLB)?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 4}],
+    "reference_answer": "A fast associative hardware cache for page table entries that speeds up virtual-to-physical address translation."
+  },
+  {
+    "id": "Q08",
+    "category": "english",
+    "question": "Explain Belady's anomaly in page replacement.",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 4}],
+    "reference_answer": "In FIFO page replacement, increasing the number of physical frames can counterintuitively increase page faults."
+  },
+  {
+    "id": "Q09",
+    "category": "english",
+    "question": "Where does the Krebs Cycle occur and what does it produce?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 5}],
+    "reference_answer": "It occurs in the mitochondrial matrix and generates CO2, NADH, FADH2, and 2 ATP."
+  },
+  {
+    "id": "Q10",
+    "category": "english",
+    "question": "Which enzyme catalyzes carbon fixation in the Calvin cycle?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 5}],
+    "reference_answer": "RuBisCO (ribulose-1,5-bisphosphate carboxylase/oxygenase)."
+  },
+  {
+    "id": "Q11",
+    "category": "cross_lingual_te_on_en",
+    "question": "ప్రాసెస్ యొక్క నాలుగు మెమరీ భాగాలు ఏమిటి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 1}],
+    "reference_answer": "Text segment, data segment, heap, and stack."
+  },
+  {
+    "id": "Q12",
+    "category": "cross_lingual_te_on_en",
+    "question": "ప్రాసెస్ జీవితకాలంలోని ఐదు స్థితులు (states) ఏమిటి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 1}],
+    "reference_answer": "New, Ready, Running, Waiting/Blocked, and Terminated."
+  },
+  {
+    "id": "Q13",
+    "category": "cross_lingual_te_on_en",
+    "question": "షార్టెస్ట్ జాబ్ ఫస్ట్ (SJF) అల్గారిథమ్ యొక్క లోపం ఏమిటి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 2}],
+    "reference_answer": "Future CPU burst times are unknown and starvation can happen for long jobs."
+  },
+  {
+    "id": "Q14",
+    "category": "cross_lingual_te_on_en",
+    "question": "రౌండ్ రాబిన్‌లో టైమ్ క్వాంటమ్ చాలా పెద్దదిగా ఉంటే ఏమవుతుంది?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "english_cs_bio_notes.pdf", "page": 2},
+      {"filename": "telugu_study_notes.pdf", "page": 2}
+    ],
+    "reference_answer": "Round Robin degrades into FCFS."
+  },
+  {
+    "id": "Q15",
+    "category": "cross_lingual_te_on_en",
+    "question": "డెడ్‌లాక్ నుండి సిస్టమ్‌ను తిరిగి సాధారణ స్థితికి ఎలా తెస్తారు?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 3}],
+    "reference_answer": "By aborting deadlocked processes or preempting resources and rolling back to a checkpoint."
+  },
+  {
+    "id": "Q16",
+    "category": "cross_lingual_te_on_en",
+    "question": "వర్చువల్ మెమరీలో థ్రాషింగ్ (thrashing) అంటే ఏమిటి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 4}],
+    "reference_answer": "When processes lack enough frames and spend more time swapping pages than executing instructions."
+  },
+  {
+    "id": "Q17",
+    "category": "cross_lingual_te_on_en",
+    "question": "పేజింగ్‌లో ఫ్రేమ్‌లు మరియు పేజీల మధ్య తేడా ఏమిటి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 4}],
+    "reference_answer": "Physical memory is divided into fixed-size frames and logical address space into equal-sized pages."
+  },
+  {
+    "id": "Q18",
+    "category": "cross_lingual_te_on_en",
+    "question": "గ్లైకోలిసిస్ ఎక్కడ జరుగుతుంది మరియు ఎన్ని ATPలు ఉత్పత్తి అవుతాయి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 5}],
+    "reference_answer": "Glycolysis occurs in the cytoplasm with a net gain of 2 ATP and 2 NADH."
+  },
+  {
+    "id": "Q19",
+    "category": "cross_lingual_te_on_en",
+    "question": "సెల్యులార్ రెస్పిరేషన్‌లో ఆక్సిడేటివ్ ఫాస్ఫోరిలేషన్ ఎన్ని ATPలు తయారు చేస్తుంది?",
+    "answerable": true,
+    "expected_sources": [{"filename": "english_cs_bio_notes.pdf", "page": 5}],
+    "reference_answer": "Roughly 28 to 32 ATP using oxygen as the final electron acceptor."
+  },
+  {
+    "id": "Q20",
+    "category": "cross_lingual_te_on_en",
+    "question": "ఫోటోసింథసిస్‌లోని కాంతి చర్యలలో నీటి విచ్ఛిన్నం ద్వారా ఏ వాయువు విడుదల అవుతుంది?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "english_cs_bio_notes.pdf", "page": 5},
+      {"filename": "telugu_study_notes.pdf", "page": 1}
+    ],
+    "reference_answer": "Oxygen gas (O2)."
+  },
+  {
+    "id": "Q21",
+    "category": "telugu",
+    "question": "కిరణజన్య సంయోగక్రియ మొక్కలలో ఏ కణాంగంలో జరుగుతుంది?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "telugu_study_notes.pdf", "page": 1},
+      {"filename": "english_cs_bio_notes.pdf", "page": 5}
+    ],
+    "reference_answer": "క్లోరోప్లాస్ట్ (Chloroplast)."
+  },
+  {
+    "id": "Q22",
+    "category": "telugu",
+    "question": "భారత రాజ్యాంగం ఎప్పుడు అమలులోకి వచ్చింది?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 3}],
+    "reference_answer": "1950 జనవరి 26."
+  },
+  {
+    "id": "Q23",
+    "category": "telugu",
+    "question": "డాక్టర్ అంబేద్కర్ ఏ ఆర్టికల్‌ను రాజ్యాంగానికి హృదయం మరియు ఆత్మ అన్నారు?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 3}],
+    "reference_answer": "ఆర్టికల్ 32 (రాజ్యాంగ పరిహార హక్కు)."
+  },
+  {
+    "id": "Q24",
+    "category": "telugu",
+    "question": "ఆస్తి హక్కును ఏ రాజ్యాంగ సవరణ ద్వారా ప్రాథమిక హక్కుల నుండి తొలగించారు?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 3}],
+    "reference_answer": "1978లోని 44వ రాజ్యాంగ సవరణ; ఆర్టికల్ 300A కింద చట్టబద్ధమైన హక్కుగా మార్చారు."
+  },
+  {
+    "id": "Q25",
+    "category": "telugu",
+    "question": "రాజ్యాంగ పరిషత్ ముసాయిదా కమిటీకి అధ్యక్షులు ఎవరు?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 3}],
+    "reference_answer": "డాక్టర్ బి.ఆర్. అంబేద్కర్."
+  },
+  {
+    "id": "Q26",
+    "category": "telugu",
+    "question": "స్టాక్ ఏ సూత్రంపై పనిచేస్తుంది మరియు Push, Pop సమయ సంక్లిష్టత ఎంత?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 4}],
+    "reference_answer": "LIFO (Last In, First Out); Push మరియు Pop కు O(1) సమయం పడుతుంది."
+  },
+  {
+    "id": "Q27",
+    "category": "telugu",
+    "question": "బైనరీ సెర్చ్ యొక్క సమయ సంక్లిష్టత మరియు స్థల సంక్లిష్టత ఎంత?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 4}],
+    "reference_answer": "Time complexity O(log n), Space complexity O(1)."
+  },
+  {
+    "id": "Q28",
+    "category": "telugu",
+    "question": "క్యూ డేటా స్ట్రక్చర్‌ను ఎక్కడ ఉపయోగిస్తారు?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 4}],
+    "reference_answer": "ప్రింటర్ జాబ్స్ మరియు CPU షెడ్యూలింగ్‌లో."
+  },
+  {
+    "id": "Q29",
+    "category": "mixed",
+    "question": "Round Robin algorithm lo time quantum entha untundi?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "telugu_study_notes.pdf", "page": 2},
+      {"filename": "english_cs_bio_notes.pdf", "page": 2}
+    ],
+    "reference_answer": "10 to 100 milliseconds."
+  },
+  {
+    "id": "Q30",
+    "category": "mixed",
+    "question": "Fundamental Rights Part III లో ఆర్టికల్స్ ఎంత నుండి ఎంత వరకు ఉన్నాయి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 3}],
+    "reference_answer": "Articles 12 to 35."
+  },
+  {
+    "id": "Q31",
+    "category": "mixed",
+    "question": "Binary Search పనిచేయడానికి array ఎలా ఉండాలి?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 4}],
+    "reference_answer": "Sorted (క్రమబద్ధంగా) ఉండాలి."
+  },
+  {
+    "id": "Q32",
+    "category": "mixed",
+    "question": "Deadlock prevention కోసం Banker's Algorithm ఎవరు రూపొందించారు?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "telugu_study_notes.pdf", "page": 2},
+      {"filename": "english_cs_bio_notes.pdf", "page": 3}
+    ],
+    "reference_answer": "Dijkstra."
+  },
+  {
+    "id": "Q33",
+    "category": "mixed",
+    "question": "Stack vs Queue: LIFO మరియు FIFO difference enti?",
+    "answerable": true,
+    "expected_sources": [{"filename": "telugu_study_notes.pdf", "page": 4}],
+    "reference_answer": "Stack is LIFO (last in, first out); Queue is FIFO (first in, first out)."
+  },
+  {
+    "id": "Q34",
+    "category": "mixed",
+    "question": "Calvin cycle స్ట్రోమాలో జరిగి ఏ molecule తయారు చేస్తుంది?",
+    "answerable": true,
+    "expected_sources": [
+      {"filename": "telugu_study_notes.pdf", "page": 1},
+      {"filename": "english_cs_bio_notes.pdf", "page": 5}
+    ],
+    "reference_answer": "Glucose (C6H12O6)."
+  },
+  {
+    "id": "Q35",
+    "category": "unanswerable",
+    "question": "What is the time complexity of QuickSort in the worst case according to my notes?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "Not found in your notes."
+  },
+  {
+    "id": "Q36",
+    "category": "unanswerable",
+    "question": "Who won the 2026 Cricket World Cup?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "Not found in your notes."
+  },
+  {
+    "id": "Q37",
+    "category": "unanswerable",
+    "question": "పైథాన్ (Python) ప్రోగ్రామింగ్ భాషను ఎవరు కనిపెట్టారు?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "మీ నోట్స్‌లో దీనికి సమాధానం దొరకలేదు."
+  },
+  {
+    "id": "Q38",
+    "category": "unanswerable",
+    "question": "హైదరాబాద్ రాజధానిగా ఉన్న రాష్ట్రంలో ఎన్ని జిల్లాలు ఉన్నాయి?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "మీ నోట్స్‌లో దీనికి సమాధానం దొరకలేదు."
+  },
+  {
+    "id": "Q39",
+    "category": "unanswerable",
+    "question": "TCP three-way handshake steps gurinchi notes lo emi undi?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "Not found in your notes."
+  },
+  {
+    "id": "Q40",
+    "category": "unanswerable",
+    "question": "What is the exact boiling point of mercury in Celsius?",
+    "answerable": false,
+    "expected_sources": [],
+    "reference_answer": "Not found in your notes."
+  }
+]
