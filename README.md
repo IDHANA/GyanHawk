@@ -1,6 +1,12 @@
-# GyanHawk — Telugu-English Study Assistant (తెలుగు-ఇంగ్లీష్ స్టడీ అసిస్టెంట్)
+# 🦅 GyanHawk — Telugu-English Study Assistant (తెలుగు-ఇంగ్లీష్ స్టడీ అసిస్టెంట్)
 
-A multilingual Retrieval-Augmented Generation (RAG) study assistant that lets students upload typed PDF notes and ask questions in **Telugu**, **English**, or **mixed language (Tenglish / code-switched)**. It answers **only from the uploaded notes**, cites exact filenames and page numbers, and clearly refuses when the answer is not present.
+[![Live App](https://img.shields.io/badge/Live%20Demo-gyanhawk.streamlit.app-4F46E5?style=for-the-badge&logo=streamlit&logoColor=white)](https://gyanhawk.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Tests](https://img.shields.io/badge/Tests-35%20Passing-10B981?style=for-the-badge)](#testing--evaluation)
+
+**Live Demo:** **[https://gyanhawk.streamlit.app/](https://gyanhawk.streamlit.app/)**
+
+A multilingual Retrieval-Augmented Generation (RAG) study assistant that lets students upload typed PDF notes and ask questions or generate study materials in **English**, **Telugu (`తెలుగు`)**, or **Tenglish** (Telugu written in English letters). It answers **only from the uploaded notes**, cites exact filenames and page numbers, renders **KaTeX math & chemical formulas** cleanly, and refuses honestly when the answer is not present.
 
 ---
 
@@ -14,6 +20,8 @@ A multilingual Retrieval-Augmented Generation (RAG) study assistant that lets st
 - **Multi-turn follow-up memory** (resolves follow-ups like *"explain simpler in Tenglish"* into standalone retrieval queries)
 - **Study Tools (`POST /study`):** Summary & Formula Cheat Sheet generator, interactive **MCQ Quiz** with scoring, and flip-style **Flashcards**
 - **Document scoping filter** (query all notes or specific PDFs) + **Export chat / summary to Markdown**
+- **Polished Streamlit UI:** 4 themes (`Light`, `Dark`, `Eagle Sunset`, `Ocean`), toggleable full-page eagle sketch watermark, one-at-a-time chat locking, and **Undo** last turn
+- **Streamlit Cloud & Docker ready:** Runs standalone on Streamlit Community Cloud (in-process backend + `st.secrets`) or as FastAPI + Streamlit in Docker (`Dockerfile` + `start.sh`)
 - Clear `"Not found in your notes."` / `"మీ నోట్స్‌లో దీనికి సమాధానం దొరకలేదు."` / `"Mee notes lo deeniki samadhanam dorakaledu."` refusal
 - Hybrid retrieval (**Vector search + Unicode-aware Telugu BM25 + Reciprocal Rank Fusion**) with live toggle to compare against vector-only search
 - Extraction quality check that warns on scanned/image-only or possibly garbled legacy-font Telugu PDFs
