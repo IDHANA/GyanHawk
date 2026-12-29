@@ -89,7 +89,7 @@ class Settings:
         default_factory=lambda: Path(os.getenv("DATA_DIR", "data")).resolve()
     )
     max_file_size_mb: int = field(
-        default_factory=lambda: _get_int("MAX_FILE_SIZE_MB", 15)
+        default_factory=lambda: _get_int("MAX_FILE_SIZE_MB", 50)
     )
     max_files_per_session: int = field(
         default_factory=lambda: _get_int("MAX_FILES_PER_SESSION", 20)

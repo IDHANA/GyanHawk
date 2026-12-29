@@ -1210,7 +1210,7 @@ def main() -> None:
     _init_state()
 
     health = _api_health()
-    max_file_mb = health["max_file_size_mb"] if health else 15
+    max_file_mb = health["max_file_size_mb"] if health else 50
     max_questions = health["max_questions_per_session"] if health else 50
     top_k = health["top_k"] if health else 5
     doc_state = _api_list_docs(st.session_state.session_id) if health else None
