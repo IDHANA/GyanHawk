@@ -814,21 +814,46 @@ def _undo_last_turn() -> None:
 def _sync_streamlit_secrets() -> None:
     """Bridge Streamlit Cloud secrets (st.secrets) into environment variables."""
     try:
-        for key, val in st.secrets.items():
-            if isinstance(val, (str, int, float, bool)) and key not in os.environ:
-                os.environ[str(key)] = str(val)
+        items = dict(st.secrets)
     except Exception:
-        pass
+        return
+
+    def _set_if_useful(k: str, v: Any) -> None:
+        if not isinstance(v, (str, int, float, bool)):
+            return
+        cur = os.environ.get(str(k), "").strip()
+        if not cur or cur.startswith("your_"):
+            os.environ[str(k)] = str(v).strip()
+
+    for key, val in items.items():
+        if isinstance(val, dict) or hasattr(val, "items"):
+            for sub_k, sub_v in dict(val).items():
+                _set_if_useful(str(sub_k), sub_v)
+        else:
+            _set_if_useful(str(key), val)
 
 
 @st.cache_resource(show_spinner="Loading GyanHawk AI engine...")
-def _get_local_service():
+def _get_local_service(_secrets_sig: str = ""):
     """In-process backend fallback for standalone Streamlit Cloud deployment."""
     _sync_streamlit_secrets()
     from backend.config import get_settings
     from backend.service import StudyAssistantService
 
     return StudyAssistantService(get_settings())
+
+
+def _local_service():
+    _sync_streamlit_secrets()
+    sig = "|".join(
+        [
+            os.environ.get("LLM_PROVIDER", ""),
+            os.environ.get("LLM_MODEL", ""),
+            "1" if os.environ.get("GEMINI_API_KEY", "").strip() else "0",
+            "1" if os.environ.get("OPENAI_API_KEY", "").strip() else "0",
+        ]
+    )
+    return _get_local_service(sig)
 
 
 @st.cache_data(ttl=15, show_spinner=False)
@@ -850,7 +875,7 @@ def _api_health() -> dict[str, Any] | None:
         except requests.RequestException:
             return None
         return None
-    svc = _get_local_service()
+    svc = _local_service()
     cfg = svc.settings
     return {
         "status": "ok",
@@ -879,7 +904,7 @@ def _api_list_docs(session_id: str) -> dict[str, Any] | None:
         except requests.RequestException:
             return None
         return None
-    return _get_local_service().list_documents(session_id).model_dump()
+    return _local_service().list_documents(session_id).model_dump()
 
 
 def _api_upload(session_id: str, filename: str, data: bytes) -> tuple[bool, dict[str, Any] | str]:
@@ -898,7 +923,7 @@ def _api_upload(session_id: str, filename: str, data: bytes) -> tuple[bool, dict
         except requests.RequestException as exc:
             return False, f"Backend unreachable: {exc}"
     try:
-        res = _get_local_service().upload_pdf(session_id=session_id, filename=filename, content=data)
+        res = _local_service().upload_pdf(session_id=session_id, filename=filename, content=data)
         return True, res.model_dump()
     except Exception as exc:
         return False, str(exc)
@@ -918,7 +943,7 @@ def _api_delete(session_id: str, doc_id: str) -> tuple[bool, str]:
             return False, str(detail)
         except requests.RequestException as exc:
             return False, f"Backend unreachable: {exc}"
-    deleted = _get_local_service().delete_document(session_id, doc_id)
+    deleted = _local_service().delete_document(session_id, doc_id)
     return (True, "Removed.") if deleted else (False, "Document not found.")
 
 
@@ -956,7 +981,7 @@ def _api_ask(
         from backend.models import ChatTurn
 
         turns = [ChatTurn(**t) for t in (chat_history or [])]
-        res = _get_local_service().ask(
+        res = _local_service().ask(
             session_id=session_id,
             question=question,
             mode=mode,
@@ -1009,7 +1034,7 @@ def _api_study(
             topic=topic or None,
             num_items=num_items,
         )
-        res = _get_local_service().generate_study_material(req)
+        res = _local_service().generate_study_material(req)
         return True, res.model_dump()
     except Exception as exc:
         return False, str(exc)
@@ -1029,7 +1054,7 @@ def _api_page_preview(session_id: str, doc_id: str, page_number: int, dpi: int =
             return None
         return None
     try:
-        return _get_local_service().render_document_page(session_id, doc_id, page_number, dpi=dpi)
+        return _local_service().render_document_page(session_id, doc_id, page_number, dpi=dpi)
     except Exception:
         return None
 
