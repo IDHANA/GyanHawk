@@ -1,4 +1,4 @@
-# 🦅 GyanHawk — Telugu-English Study Assistant (తెలుగు-ఇంగ్లీష్ స్టడీ అసిస్టెంట్)
+# 🦅 GyanHawk — Telugu-English Study Assistant
 
 [![Live App](https://img.shields.io/badge/Live%20Demo-gyanhawk.streamlit.app-4F46E5?style=for-the-badge&logo=streamlit&logoColor=white)](https://gyanhawk.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
