@@ -6,12 +6,17 @@ import base64
 import html
 import os
 import re
+import sys
 import uuid
 from pathlib import Path
 from typing import Any
 
 import requests
 import streamlit as st
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 EAGLE_LOGO_PATH = Path(__file__).resolve().parent / "assets" / "eagle_sketch.png"
@@ -806,59 +811,115 @@ def _undo_last_turn() -> None:
         msgs.pop()
 
 
-def _api_health() -> dict[str, Any] | None:
+def _sync_streamlit_secrets() -> None:
+    """Bridge Streamlit Cloud secrets (st.secrets) into environment variables."""
     try:
-        resp = requests.get(f"{API_BASE_URL}/health", timeout=4)
-        if resp.ok:
-            return resp.json()
+        for key, val in st.secrets.items():
+            if isinstance(val, (str, int, float, bool)) and key not in os.environ:
+                os.environ[str(key)] = str(val)
+    except Exception:
+        pass
+
+
+@st.cache_resource(show_spinner="Loading GyanHawk AI engine...")
+def _get_local_service():
+    """In-process backend fallback for standalone Streamlit Cloud deployment."""
+    _sync_streamlit_secrets()
+    from backend.config import get_settings
+    from backend.service import StudyAssistantService
+
+    return StudyAssistantService(get_settings())
+
+
+@st.cache_data(ttl=15, show_spinner=False)
+def _use_remote_api() -> bool:
+    """Use external FastAPI when reachable; otherwise run in-process for Streamlit Cloud."""
+    try:
+        resp = requests.get(f"{API_BASE_URL}/health", timeout=1.5)
+        return resp.ok
     except requests.RequestException:
+        return False
+
+
+def _api_health() -> dict[str, Any] | None:
+    if _use_remote_api():
+        try:
+            resp = requests.get(f"{API_BASE_URL}/health", timeout=4)
+            if resp.ok:
+                return resp.json()
+        except requests.RequestException:
+            return None
         return None
-    return None
+    svc = _get_local_service()
+    cfg = svc.settings
+    return {
+        "status": "ok",
+        "embedding_model": cfg.embedding_model,
+        "llm_provider": cfg.llm_provider,
+        "llm_model": cfg.llm_model,
+        "llm_configured": cfg.llm_configured,
+        "max_file_size_mb": cfg.max_file_size_mb,
+        "max_questions_per_session": cfg.max_questions_per_session,
+        "chunk_size_tokens": cfg.chunk_size_tokens,
+        "chunk_overlap_tokens": cfg.chunk_overlap_tokens,
+        "top_k": cfg.top_k,
+    }
 
 
 def _api_list_docs(session_id: str) -> dict[str, Any] | None:
-    try:
-        resp = requests.get(
-            f"{API_BASE_URL}/documents",
-            params={"session_id": session_id},
-            timeout=10,
-        )
-        if resp.ok:
-            return resp.json()
-    except requests.RequestException:
+    if _use_remote_api():
+        try:
+            resp = requests.get(
+                f"{API_BASE_URL}/documents",
+                params={"session_id": session_id},
+                timeout=10,
+            )
+            if resp.ok:
+                return resp.json()
+        except requests.RequestException:
+            return None
         return None
-    return None
+    return _get_local_service().list_documents(session_id).model_dump()
 
 
 def _api_upload(session_id: str, filename: str, data: bytes) -> tuple[bool, dict[str, Any] | str]:
+    if _use_remote_api():
+        try:
+            resp = requests.post(
+                f"{API_BASE_URL}/upload",
+                data={"session_id": session_id},
+                files={"file": (filename, data, "application/pdf")},
+                timeout=180,
+            )
+            if resp.ok:
+                return True, resp.json()
+            detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
+            return False, str(detail)
+        except requests.RequestException as exc:
+            return False, f"Backend unreachable: {exc}"
     try:
-        resp = requests.post(
-            f"{API_BASE_URL}/upload",
-            data={"session_id": session_id},
-            files={"file": (filename, data, "application/pdf")},
-            timeout=180,
-        )
-        if resp.ok:
-            return True, resp.json()
-        detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
-        return False, str(detail)
-    except requests.RequestException as exc:
-        return False, f"Backend unreachable: {exc}"
+        res = _get_local_service().upload_pdf(session_id=session_id, filename=filename, content=data)
+        return True, res.model_dump()
+    except Exception as exc:
+        return False, str(exc)
 
 
 def _api_delete(session_id: str, doc_id: str) -> tuple[bool, str]:
-    try:
-        resp = requests.delete(
-            f"{API_BASE_URL}/documents/{doc_id}",
-            params={"session_id": session_id},
-            timeout=30,
-        )
-        if resp.ok:
-            return True, "Removed."
-        detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
-        return False, str(detail)
-    except requests.RequestException as exc:
-        return False, f"Backend unreachable: {exc}"
+    if _use_remote_api():
+        try:
+            resp = requests.delete(
+                f"{API_BASE_URL}/documents/{doc_id}",
+                params={"session_id": session_id},
+                timeout=30,
+            )
+            if resp.ok:
+                return True, "Removed."
+            detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
+            return False, str(detail)
+        except requests.RequestException as exc:
+            return False, f"Backend unreachable: {exc}"
+    deleted = _get_local_service().delete_document(session_id, doc_id)
+    return (True, "Removed.") if deleted else (False, "Document not found.")
 
 
 def _api_ask(
@@ -870,26 +931,43 @@ def _api_ask(
     doc_ids: list[str] | None = None,
     chat_history: list[dict[str, str]] | None = None,
 ) -> tuple[bool, dict[str, Any] | str]:
+    if _use_remote_api():
+        try:
+            resp = requests.post(
+                f"{API_BASE_URL}/ask",
+                json={
+                    "session_id": session_id,
+                    "question": question,
+                    "mode": mode,
+                    "answer_language": answer_language,
+                    "top_k": top_k,
+                    "doc_ids": doc_ids,
+                    "chat_history": chat_history or [],
+                },
+                timeout=90,
+            )
+            if resp.ok:
+                return True, resp.json()
+            detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
+            return False, str(detail)
+        except requests.RequestException as exc:
+            return False, f"Backend unreachable: {exc}"
     try:
-        resp = requests.post(
-            f"{API_BASE_URL}/ask",
-            json={
-                "session_id": session_id,
-                "question": question,
-                "mode": mode,
-                "answer_language": answer_language,
-                "top_k": top_k,
-                "doc_ids": doc_ids,
-                "chat_history": chat_history or [],
-            },
-            timeout=90,
+        from backend.models import ChatTurn
+
+        turns = [ChatTurn(**t) for t in (chat_history or [])]
+        res = _get_local_service().ask(
+            session_id=session_id,
+            question=question,
+            mode=mode,
+            answer_language=answer_language,
+            top_k=top_k,
+            doc_ids=doc_ids,
+            chat_history=turns,
         )
-        if resp.ok:
-            return True, resp.json()
-        detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
-        return False, str(detail)
-    except requests.RequestException as exc:
-        return False, f"Backend unreachable: {exc}"
+        return True, res.model_dump()
+    except Exception as exc:
+        return False, str(exc)
 
 
 def _api_study(
@@ -900,39 +978,60 @@ def _api_study(
     topic: str | None = None,
     num_items: int = 5,
 ) -> tuple[bool, dict[str, Any] | str]:
+    if _use_remote_api():
+        try:
+            resp = requests.post(
+                f"{API_BASE_URL}/study",
+                json={
+                    "session_id": session_id,
+                    "tool": tool,
+                    "answer_language": answer_language,
+                    "doc_ids": doc_ids,
+                    "topic": topic or None,
+                    "num_items": num_items,
+                },
+                timeout=120,
+            )
+            if resp.ok:
+                return True, resp.json()
+            detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
+            return False, str(detail)
+        except requests.RequestException as exc:
+            return False, f"Backend unreachable: {exc}"
     try:
-        resp = requests.post(
-            f"{API_BASE_URL}/study",
-            json={
-                "session_id": session_id,
-                "tool": tool,
-                "answer_language": answer_language,
-                "doc_ids": doc_ids,
-                "topic": topic or None,
-                "num_items": num_items,
-            },
-            timeout=120,
+        from backend.models import StudyRequest
+
+        req = StudyRequest(
+            session_id=session_id,
+            tool=tool,
+            answer_language=answer_language,
+            doc_ids=doc_ids,
+            topic=topic or None,
+            num_items=num_items,
         )
-        if resp.ok:
-            return True, resp.json()
-        detail = resp.json().get("detail", resp.text) if resp.content else resp.reason
-        return False, str(detail)
-    except requests.RequestException as exc:
-        return False, f"Backend unreachable: {exc}"
+        res = _get_local_service().generate_study_material(req)
+        return True, res.model_dump()
+    except Exception as exc:
+        return False, str(exc)
 
 
 def _api_page_preview(session_id: str, doc_id: str, page_number: int, dpi: int = 150) -> bytes | None:
-    try:
-        resp = requests.get(
-            f"{API_BASE_URL}/documents/{doc_id}/page/{page_number}",
-            params={"session_id": session_id, "dpi": dpi},
-            timeout=30,
-        )
-        if resp.ok:
-            return resp.content
-    except requests.RequestException:
+    if _use_remote_api():
+        try:
+            resp = requests.get(
+                f"{API_BASE_URL}/documents/{doc_id}/page/{page_number}",
+                params={"session_id": session_id, "dpi": dpi},
+                timeout=30,
+            )
+            if resp.ok:
+                return resp.content
+        except requests.RequestException:
+            return None
         return None
-    return None
+    try:
+        return _get_local_service().render_document_page(session_id, doc_id, page_number, dpi=dpi)
+    except Exception:
+        return None
 
 
 @st.dialog("Source Page", width="large")
